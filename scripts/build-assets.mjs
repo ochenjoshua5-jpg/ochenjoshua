@@ -1,3 +1,4 @@
+import { ROLES } from './site-data.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
@@ -88,7 +89,7 @@ function buildOgSvg({ eyebrow, line1, line2, accentLine, routeLabel }) {
 
   <!-- Bottom ledger -->
   <text x="76" y="566" font-family="JetBrains Mono" font-weight="500" font-size="12" letter-spacing="3.2" fill="#F7F5F1">BUILD. OWN. INNOVATE. BECOME WEALTH.</text>
-  <text x="1124" y="566" text-anchor="end" font-family="Inter" font-weight="400" font-size="14" fill="#B8B8BC">Self-Made Billionaire · Youngest Teenage Billionaire 2026 Uganda</text>
+  ${ROLES.map((role, index) => `<text x="1124" y="${530 + index * 20}" text-anchor="end" font-family="Inter" font-weight="400" font-size="14" fill="#F7F5F1">${escapeXml(role)}</text>`).join('')}
 </svg>`;
 }
 
@@ -249,7 +250,7 @@ async function main() {
   const ogConfigs = [
     {
       file: 'og-home.png',
-      eyebrow: 'YOUNGEST SELF-MADE TEENAGE BILLIONAIRE · 2026 UGANDA',
+      eyebrow: 'OCHEN JOSHUA · OFFICIAL PROFILE',
       line1: 'I Build Technology.',
       line2: 'I Build Businesses.',
       accentLine: 'I Build Wealth.',
@@ -257,7 +258,7 @@ async function main() {
     },
     {
       file: 'og-about.png',
-      eyebrow: 'SELF-MADE BILLIONAIRE · 2026 UGANDA · FOUNDER BIO',
+      eyebrow: 'OCHEN JOSHUA · BIOGRAPHY',
       line1: 'The Vision Is Bigger',
       line2: 'Than The Beginning.',
       accentLine: 'Ochen Joshua — Known as Wealth.',
@@ -282,8 +283,8 @@ async function main() {
     {
       file: 'og-music.png',
       eyebrow: 'SOUND IDENTITY · 320 KBPS STUDIO DECK',
-      line1: 'Engineer By Mind.',
-      line2: 'DJ By Instinct.',
+      line1: 'Code and Sound.',
+      line2: 'Audio Projects.',
       accentLine: 'Precision Signal & Atmosphere.',
       routeLabel: 'WEALTH // MUSIC'
     },
