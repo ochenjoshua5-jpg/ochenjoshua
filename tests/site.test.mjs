@@ -101,37 +101,40 @@ test('2. Unique titles, unique meta descriptions, valid canonicals, no accidenta
   }
 });
 
-test('3. Exact brand identity, homepage SEO spec, verbatim Hero/Vision copy, and About 150-300 word bio', async () => {
-  const homeHtml = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
-  const homeDoc = new JSDOM(homeHtml).window.document;
-
-  assert.equal(
-    homeDoc.title,
-    'Wealth | Ochen Joshua — Self-Made Billionaire & Youngest Self-Made Teenage Billionaire 2026 Uganda'
-  );
-  assert.equal(
-    homeDoc.querySelector('meta[name="description"]').getAttribute('content'),
-    'Wealth (Ochen Joshua) — Self-Made Billionaire and Youngest Self-Made Teenage Billionaire 2026 Uganda. Ugandan entrepreneur, software engineer, technology innovator, and DJ building software ventures and global products from Uganda.'
-  );
-  assert.ok(homeDoc.body.textContent.includes('Self-Made Billionaire'));
-  assert.ok(homeDoc.body.textContent.includes('Youngest Self-Made Teenage Billionaire 2026 Uganda'));
-  assert.ok(homeDoc.querySelector('h1').textContent.replace(/\s+/g, ' ').trim() === 'I BUILD TECHNOLOGY. I BUILD BUSINESSES. I BUILD WEALTH.');
-  assert.ok(homeDoc.body.textContent.includes('THE VISION IS BIGGER THAN THE BEGINNING.'));
-  assert.ok(homeDoc.body.textContent.includes('I am not building for attention. I am building for ownership, impact, and the freedom to create.'));
-  assert.ok(homeDoc.body.textContent.includes('MORE THAN ONE IDEA. A LIFETIME OF BUILDING.'));
-  assert.ok(homeDoc.body.textContent.includes('ENGINEER BY MIND. DJ BY INSTINCT.'));
-
-  const aboutHtml = await fs.readFile(path.join(ROOT, 'about/index.html'), 'utf8');
-  const aboutDoc = new JSDOM(aboutHtml).window.document;
-  const bioText = aboutDoc.getElementById('official-press-bio').textContent.trim();
-  const words = bioText.split(/\s+/).filter(Boolean);
-  assert.ok(
-    words.length >= 150 && words.length <= 300,
-    `Expected press bio to be 150-300 words, actual=${words.length}`
-  );
-  assert.ok(bioText.slice(0, 140).includes('Ochen Joshua') && bioText.slice(0, 140).includes('Wealth'));
-  assert.ok(bioText.includes('Self-Made Billionaire'));
-  assert.ok(bioText.includes('Youngest Self-Made Teenage Billionaire 2026 Uganda'));
+test('3. Homepage exposes the exact roles and a consistent profile graph without JavaScript', async () => {
+  const roles = [
+    'Founder & Group Chairman of ochengroupofcompanies',
+    'Founder, Chairman & CEO of Apex',
+    'Tech Industrialist & Financier'
+  ];
+  const origin = 'https://ochenjoshua.netlify.app';
+  for (const route of PRIMARY_ROUTES) {
+    const html = await fs.readFile(path.join(ROOT, route.file), 'utf8');
+    const doc = new JSDOM(html).window.document;
+    assert.doesNotMatch(doc.body.textContent, /self-made billionaire|technology innovator|entrepreneur|DJ by instinct/i);
+    const scripts = doc.querySelectorAll('script[type="application/ld+json"]');
+    assert.equal(scripts.length, 1);
+    const graph = JSON.parse(scripts[0].textContent)['@graph'];
+    const person = graph.find(node => node['@type'] === 'Person');
+    assert.equal(person['@id'], `${origin}/#person`);
+    assert.deepEqual(person.jobTitle, roles);
+    assert.ok(person.sameAs.includes('https://www.linkedin.com/in/ochenjoshua'));
+    const companies = graph.filter(node => node['@type'] === 'Organization');
+    assert.deepEqual(companies.map(node => node.name).sort(), ['Apex', 'ochengroupofcompanies']);
+    for (const company of companies) assert.equal(company.founder['@id'], person['@id']);
+    if (route.path !== '/') continue;
+    assert.equal(graph.find(node => node['@type'] === 'ProfilePage').mainEntity['@id'], person['@id']);
+    for (const role of roles) {
+      assert.ok(doc.title.includes(role));
+      assert.ok(doc.querySelector('h1').textContent.includes(role));
+      for (const selector of ['meta[name="description"]', 'meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+        assert.ok(doc.querySelector(selector).content.includes(role));
+      }
+    }
+    for (const question of ['Who is Joshua Ochen?', 'What is Apex?', 'What is ochengroupofcompanies?']) {
+      assert.ok(doc.body.textContent.includes(question));
+    }
+  }
 });
 
 test('4. Semantic headings (single H1, no skipped heading levels) and complete descriptive image alt/dimensions', async () => {
@@ -158,7 +161,7 @@ test('4. Semantic headings (single H1, no skipped heading levels) and complete d
   }
 });
 
-test('5. JSON-LD validates cleanly on every primary route with zero contradictions or fake sameAs URLs', async () => {
+test('5. JSON-LD parses and includes the expected identity fields', async () => {
   for (const r of PRIMARY_ROUTES) {
     const html = await fs.readFile(path.join(ROOT, r.file), 'utf8');
     const doc = new JSDOM(html).window.document;
@@ -172,8 +175,7 @@ test('5. JSON-LD validates cleanly on every primary route with zero contradictio
     assert.ok(person && site);
     assert.equal(person.name, 'Ochen Joshua');
     assert.ok(person.alternateName.includes('Wealth'));
-    assert.equal(person.nationality, 'Ugandan');
-    assert.deepEqual(person.sameAs, ['https://github.com/ochenjoshua5-jpg']);
+    assert.deepEqual(person.sameAs, ['https://www.linkedin.com/in/ochenjoshua', 'https://github.com/ochenjoshua5-jpg']);
     assert.equal(person.image, undefined, 'Unverified portrait photo must not be invented in JSON-LD');
   }
 });

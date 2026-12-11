@@ -4,9 +4,14 @@ Allow: /
 Sitemap: https://ochenjoshua.netlify.app/sitemap.xml
 
 # ---------------------------------------------------------------------------
-# AI / LLM discovery — allow ethical answer-engine crawlers so AI systems can
-# cite this profile. Known scraper/abuse bots are never allowed.
+# Search and AI crawler access
 # ---------------------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 

@@ -5,6 +5,19 @@
 
 // Verified production origin confirmed via Google Search Console (google3df607081ed54594.html).
 // Update canonicalOrigin and run `npm run build` if attaching a custom top-level domain later.
+export const ROLES = [
+  'Founder & Group Chairman of ochengroupofcompanies',
+  'Founder, Chairman & CEO of Apex',
+  'Tech Industrialist & Financier'
+];
+
+export const PROFILE_SUMMARY = `Ochen Joshua is the ${ROLES[0]} and the ${ROLES[1]}. He is a ${ROLES[2]}.`;
+
+export const GROUP = {
+  name: 'ochengroupofcompanies',
+  description: 'ochengroupofcompanies is a technology and artificial intelligence conglomerate that develops enterprise software, autonomous AI systems, and digital infrastructure across multiple subsidiaries.'
+};
+
 export const SITE = {
   canonicalOrigin: 'https://ochenjoshua.netlify.app',
   publicName: 'Wealth',
@@ -12,9 +25,8 @@ export const SITE = {
   nationality: 'Ugandan',
   location: 'Kampala, Uganda',
   coordinates: '00°18′49″N 32°34′52″E',
-  roles: ['Self-Made Billionaire', 'Entrepreneur', 'Software Engineer', 'Technology Innovator', 'DJ'],
-  positioning:
-    'Wealth (Ochen Joshua) — Self-Made Billionaire & Youngest Self-Made Teenage Billionaire 2026 Uganda · Entrepreneur, Software Engineer, Technology Innovator & DJ.',
+  roles: ROLES,
+  positioning: `Ochen Joshua — ${ROLES.join(' | ')}`,
   tagline: 'BUILD. OWN. INNOVATE. BECOME WEALTH.',
   philosophy:
     'Wealth is built by creating value, owning what you build, solving real problems, and thinking beyond geography.',
@@ -31,9 +43,8 @@ export const SITE = {
 // entities using these signals; a fabricated or dead sameAs link weakens
 // matching and can be treated as spam. Add verified URLs as they are confirmed.
 export const SAME_AS = [
+  'https://www.linkedin.com/in/ochenjoshua',
   'https://github.com/ochenjoshua5-jpg'
-  // TODO [PENDING-CLIENT-INPUT]: append verified URLs for LinkedIn, X/Twitter,
-  // Instagram, YouTube, SoundCloud, Facebook, TikTok once supplied.
 ];
 
 export const ENTITY_PORTRAIT = null; // TODO [PENDING-CLIENT-INPUT]: verified portrait image URL
@@ -49,7 +60,7 @@ export const ENTITY_ORGANIZATION = {
   name: 'Apex Automation Solutions',
   alternateName: 'Apex Automation',
   description:
-    'Custom software and business automation venture founded in Kampala by Ochen Joshua (Wealth) — AI-assisted customer support workflows, WhatsApp business automation, and lead-qualification pipelines for growing businesses.',
+    'Apex, also known as Apex Automation Solutions, develops custom software and business automation, including AI-assisted customer support, WhatsApp business automation, and lead qualification.',
   url: 'https://apexautomationsolutions.netlify.app/',
   repository: 'https://github.com/ochenjoshua5-jpg/apexautomationsolutions',
   foundedDate: '2026',
@@ -68,8 +79,7 @@ export const ENTITY_AT_A_GLANCE = [
   ['Full name', 'Ochen Joshua (also written Joshua Ochen)'],
   ['Known as', 'Wealth'],
   ['Based in', SITE.location],
-  ['Occupations', 'Software engineer · Entrepreneur · Technology innovator · DJ'],
-  ['Founder of', `${ENTITY_ORGANIZATION.name} (${ENTITY_ORGANIZATION.foundedDate}, Kampala)`],
+  ['Roles', ROLES.join(' · ')],
   ['Built', 'OJ MUSIC (Android), OJ Music Downloader (PWA), SMACKIST'],
   ['Education', EDUCATION.name],
   ['Verified presence', 'GitHub — github.com/ochenjoshua5-jpg']
@@ -85,7 +95,7 @@ export const NAV_ITEMS = [
 ];
 
 export const PRESS_BIO_PARAGRAPHS = [
-  'Ochen Joshua — also written Joshua Ochen and known publicly as Wealth — is a Self-Made Billionaire recognized as the Youngest Self-Made Teenage Billionaire 2026 Uganda. Based in Kampala, he operates as a Ugandan entrepreneur, software engineer, technology innovator, and DJ building software systems and ventures designed to scale globally.',
+  PROFILE_SUMMARY,
   "Self-taught in software development from age sixteen while studying physics at St. Mary's College Kisubi (SMACK), Ochen began by shipping utility systems for student communities, clinics, and local shops — student management platforms, patient tracking workflows, and inventory software built directly for everyday operators. That early foundation shaped his core conviction: enduring wealth is built by creating tangible value, owning what you build, and engineering systems that buy people back their time.",
   'In 2026 in Kampala, Ochen Joshua founded Apex Automation Solutions to deliver AI-assisted customer support workflows, WhatsApp business automation, and lead-qualification pipelines for growing businesses. Alongside his commercial venture work, he ships web platforms and open-source audio software — including OJ MUSIC, a thirteen-module Kotlin and Jetpack Compose Android client supporting lossless FLAC playback, and OJ Music Downloader, a serverless Progressive Web App. Across code, ventures, and sound as Wealth, his standard remains constant: disciplined execution, ownership, and global scale.'
 ];

@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Wealth (Ochen Joshua) — Ugandan Entrepreneur, Software Engineer, Technology Innovator & DJ",
+  "description": "Ochen Joshua — Founder & Group Chairman of ochengroupofcompanies | Founder, Chairman & CEO of Apex | Tech Industrialist & Financier",
   "scripts": {
     "build:assets": "node scripts/build-assets.mjs",
     "build:pages": "node scripts/build-pages.mjs",

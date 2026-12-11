@@ -22,3 +22,9 @@
   for = "/public/*.png"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[redirects]]
+  from = "/ai-profile.html"
+  to = "/"
+  status = 301
+  force = true

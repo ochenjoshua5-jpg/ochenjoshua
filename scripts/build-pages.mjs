@@ -2,6 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {
   SITE,
+  PROFILE_SUMMARY,
+  GROUP,
   NAV_ITEMS,
   PRESS_BIO_PARAGRAPHS,
   PROJECTS,
@@ -35,6 +37,7 @@ function buildJsonLd(routePath, pageTitle, pageDescription) {
   const personId = `${SITE.canonicalOrigin}/#person`;
   const websiteId = `${SITE.canonicalOrigin}/#website`;
   const organizationId = `${SITE.canonicalOrigin}/#organization`;
+  const groupId = `${SITE.canonicalOrigin}/#ochengroupofcompanies`;
 
   const personNode = {
     '@type': 'Person',
@@ -44,17 +47,15 @@ function buildJsonLd(routePath, pageTitle, pageDescription) {
     givenName: 'Joshua',
     familyName: 'Ochen',
     headline: `${SITE.legalName} — ${SITE.roles.join(', ')}`,
-    nationality: SITE.nationality,
     jobTitle: SITE.roles,
-    description:
-      'Self-Made Billionaire and Youngest Self-Made Teenage Billionaire 2026 Uganda — Ugandan entrepreneur, software engineer, technology innovator, and DJ based in Kampala, Uganda.',
+    description: PROFILE_SUMMARY,
     url: `${SITE.canonicalOrigin}/`,
     email: `mailto:${SITE.verifiedEmail}`,
     alumniOf: {
       '@type': 'EducationalOrganization',
       name: EDUCATION.name
     },
-    worksFor: { '@id': organizationId },
+    worksFor: [{ '@id': organizationId }, { '@id': groupId }],
     homeLocation: {
       '@type': 'Place',
       name: SITE.location
@@ -86,8 +87,8 @@ function buildJsonLd(routePath, pageTitle, pageDescription) {
   const organizationNode = {
     '@type': 'Organization',
     '@id': organizationId,
-    name: ENTITY_ORGANIZATION.name,
-    alternateName: ENTITY_ORGANIZATION.alternateName,
+    name: 'Apex',
+    alternateName: ENTITY_ORGANIZATION.name,
     description: ENTITY_ORGANIZATION.description,
     url: ENTITY_ORGANIZATION.url,
     founder: { '@id': personId },
@@ -96,8 +97,7 @@ function buildJsonLd(routePath, pageTitle, pageDescription) {
       '@type': 'Place',
       name: SITE.location
     },
-    knowsAbout: ENTITY_ORGANIZATION.knowsAbout,
-    sameAs: [ENTITY_ORGANIZATION.repository]
+    knowsAbout: ENTITY_ORGANIZATION.knowsAbout
   };
 
   const websiteNode = {
@@ -112,17 +112,23 @@ function buildJsonLd(routePath, pageTitle, pageDescription) {
   };
 
   const webPageNode = {
-    '@type': routePath === '/about/' ? 'AboutPage' : routePath === '/contact/' ? 'ContactPage' : 'WebPage',
+    '@type': routePath === '/' ? 'ProfilePage' : routePath === '/about/' ? 'AboutPage' : routePath === '/contact/' ? 'ContactPage' : 'WebPage',
     '@id': `${canonicalUrl}#webpage`,
     url: canonicalUrl,
     name: pageTitle,
     description: pageDescription,
     isPartOf: { '@id': websiteId },
     about: { '@id': personId },
+    ...(routePath === '/' ? { mainEntity: { '@id': personId } } : {}),
     inLanguage: 'en'
   };
 
-  const graph = [personNode, organizationNode, websiteNode, webPageNode];
+  const graph = [personNode, organizationNode, {
+    '@type': 'Organization',
+    '@id': groupId,
+    ...GROUP,
+    founder: { '@id': personId }
+  }, websiteNode, webPageNode];
 
   if (routePath !== '/') {
     const labelMap = {
@@ -305,8 +311,7 @@ function renderShell({
   }).join('\n        ');
 
   const schemaBlock = includeSchema
-    ? `<!-- [PENDING-CLIENT-INPUT]: Add "image" URL to Person JSON-LD once a verified portrait photograph of Ochen Joshua is supplied, and expand "sameAs" once verified LinkedIn / Instagram / X URLs are provided. -->
-  <script type="application/ld+json">
+    ? `<script type="application/ld+json">
 ${buildJsonLd(routePath, title, description)}
   </script>`
     : '';
@@ -318,7 +323,6 @@ ${buildJsonLd(routePath, title, description)}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
-  <meta name="keywords" content="Ochen Joshua, Joshua Ochen, Wealth, Self-Made Billionaire, self made billionaire, Youngest Self-Made Teenage Billionaire 2026 Uganda, youngest self made teenage billionaire 2026 uganda, Ugandan Entrepreneur, Software Engineer Uganda, Technology Innovator, DJ Uganda, Apex Automation Solutions" />
   <meta name="author" content="Ochen Joshua (Wealth)" />
   <meta name="robots" content="${escapeHtml(robots)}" />
   <meta name="theme-color" content="#0A0A0B" />
@@ -337,14 +341,14 @@ ${buildJsonLd(routePath, title, description)}
   <meta property="og:image" content="${escapeHtml(ogImageUrl)}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" />
+  <meta property="og:image:alt" content="${escapeHtml(ogImageAlt.includes(SITE.roles[0]) ? ogImageAlt : `${ogImageAlt} ${SITE.roles.join(' | ')}`)}" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}" />
-  <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />
+  <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt.includes(SITE.roles[0]) ? ogImageAlt : `${ogImageAlt} ${SITE.roles.join(' | ')}`)}" />
 
   <!-- Custom "W" Wordmark Favicons & App Manifest -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -447,7 +451,7 @@ ${buildJsonLd(routePath, title, description)}
             </span>
           </a>
           <p class="footer-tagline">BUILD. OWN. INNOVATE. BECOME WEALTH.</p>
-          <p class="footer-positioning">Wealth (Ochen Joshua) — Self-Made Billionaire &amp; Youngest Self-Made Teenage Billionaire 2026 Uganda &middot; Entrepreneur, Software Engineer &amp; DJ.</p>
+          <p class="footer-positioning">${escapeHtml(SITE.positioning)}</p>
         </div>
 
         <div>
@@ -505,14 +509,13 @@ function buildHomePage() {
     <section class="hero-section surface-obsidian">
       <div class="container hero-grid">
         <div data-reveal>
-          <span class="eyebrow">YOUNGEST SELF-MADE TEENAGE BILLIONAIRE &middot; 2026 UGANDA</span>
+          <span class="eyebrow">Official profile</span>
           <h1 class="display-h1">
-            <span class="line">I BUILD TECHNOLOGY.</span>
-            <span class="line">I BUILD BUSINESSES.</span>
-            <span class="line accent-italic">I BUILD WEALTH.</span>
+            <span class="line">Ochen Joshua</span>
+            ${SITE.roles.map((role) => `<span class="line hero-role">${escapeHtml(role)}</span>`).join('')}
           </h1>
           <p class="hero-subhead">
-            I’m <strong>Ochen Joshua</strong>, known as <strong>Wealth</strong> — a <strong>Self-Made Billionaire</strong> and the <strong>Youngest Self-Made Teenage Billionaire 2026 Uganda</strong>, operating as a Ugandan entrepreneur, software engineer, technology innovator, and DJ building software ventures and global products beyond borders.
+            ${escapeHtml(PROFILE_SUMMARY)}
           </p>
           <div class="btn-row">
             <a href="/work/" class="btn btn-primary">EXPLORE MY WORK &rarr;</a>
@@ -529,16 +532,16 @@ function buildHomePage() {
           <div class="crest-seal-stage">
             <div class="crest-emblem">${W_MONOGRAM_SVG}</div>
             <div class="crest-name">Wealth</div>
-            <div class="crest-legal">Ochen Joshua &middot; Self-Made Billionaire</div>
+            <div class="crest-legal">Ochen Joshua</div>
           </div>
           <div class="crest-specs">
             <div class="crest-spec-row">
-              <span class="crest-spec-key">2026 Title</span>
-              <span class="crest-spec-val">Youngest Self-Made Teenage Billionaire 2026 Uganda</span>
+              <span class="crest-spec-key">Role</span>
+              <span class="crest-spec-val">${escapeHtml(SITE.roles[2])}</span>
             </div>
             <div class="crest-spec-row">
               <span class="crest-spec-key">Roles</span>
-              <span class="crest-spec-val">Entrepreneur &middot; Engineer &middot; DJ</span>
+              <span class="crest-spec-val">${escapeHtml(SITE.roles.slice(0, 2).join(' · '))}</span>
             </div>
             <div class="crest-spec-row">
               <span class="crest-spec-key">Venture Focus</span>
@@ -563,7 +566,7 @@ function buildHomePage() {
     <div class="wealth-divider">
       <div class="container wealth-divider-inner tabular">
         <span class="wealth-divider-anchor">WEALTH &mdash; OCHEN JOSHUA</span>
-        <span>SELF-MADE BILLIONAIRE &middot; 2026 UGANDA</span>
+        <span>${escapeHtml(SITE.roles[2])}</span>
         <span>BUILD. OWN. INNOVATE. BECOME WEALTH.</span>
       </div>
     </div>
@@ -571,15 +574,20 @@ function buildHomePage() {
     <!-- AT A GLANCE — plain-language identity summary for search engines & AI -->
     <section class="section surface-obsidian" id="identity">
       <div class="container" data-reveal>
-        <span class="eyebrow">00 // AT A GLANCE</span>
-        <h2 class="section-h2">OCHEN JOSHUA (WEALTH) &mdash; IN PLAIN TERMS.</h2>
+        <span class="eyebrow">About</span>
+        <h2 class="section-h2">Who is Joshua Ochen?</h2>
         <p class="lead-copy">
-          Ochen Joshua &mdash; also written Joshua Ochen and known publicly as Wealth &mdash; is a Ugandan software engineer, entrepreneur, technology innovator, and DJ based in ${SITE.location}. He is the founder of ${ENTITY_ORGANIZATION.name} and the creator of OJ MUSIC and OJ Music Downloader.
+          ${escapeHtml(PROFILE_SUMMARY)}
         </p>
+        <h3 id="what-is-apex">What is Apex?</h3>
+        <p>${escapeHtml(ENTITY_ORGANIZATION.description)}</p>
+        <h3 id="what-is-ochengroupofcompanies">What is ochengroupofcompanies?</h3>
+        <p>${escapeHtml(GROUP.description)}</p>
+        <p><a href="${SAME_AS[0]}">Ochen Joshua on LinkedIn</a></p>
         <div class="project-meta-list">
           ${ENTITY_AT_A_GLANCE.map(
             ([key, value]) =>
-              `<div class="project-meta-row"><span class="project-meta-key">${key}</span><span class="project-meta-val">${value}</span></div>`
+              `<div class="project-meta-row"><span class="project-meta-key">${escapeHtml(key)}</span><span class="project-meta-val">${escapeHtml(value)}</span></div>`
           ).join('\n          ')}
         </div>
       </div>
@@ -602,9 +610,9 @@ function buildHomePage() {
               “I am not building for attention. I am building for ownership, impact, and the freedom to create.”
             </blockquote>
             <div class="vision-aspiration-box">
-              <div class="vision-aspiration-label">2026 Milestone &mdash; Self-Made Billionaire</div>
+              <div class="vision-aspiration-label">Technology and ownership</div>
               <p class="vision-aspiration-text">
-                Youngest Self-Made Teenage Billionaire 2026 Uganda &mdash; building extraordinary companies, owning enduring assets, and scaling technology on my own terms.
+                Building companies, owning enduring assets, and scaling technology.
               </p>
             </div>
           </div>
@@ -644,7 +652,7 @@ function buildHomePage() {
       <div class="container hero-grid">
         <div data-reveal>
           <span class="eyebrow">03 // DUAL DISCIPLINE</span>
-          <h2 class="section-h2">ENGINEER BY MIND. DJ BY INSTINCT.</h2>
+          <h2 class="section-h2">CODE AND SOUND.</h2>
           <p class="lead-copy" style="margin-bottom: 28px;">
             Software engineering trains precision, systems thinking, and structure. DJing sharpens timing, energy perception, and atmosphere. Together, code and sound shape how Wealth approaches product design — technical underneath, effortless on the surface.
           </p>
@@ -694,12 +702,11 @@ function buildHomePage() {
 
   return renderShell({
     routePath: '/',
-    title: 'Wealth | Ochen Joshua — Self-Made Billionaire & Youngest Self-Made Teenage Billionaire 2026 Uganda',
-    description:
-      'Wealth (Ochen Joshua) — Self-Made Billionaire and Youngest Self-Made Teenage Billionaire 2026 Uganda. Ugandan entrepreneur, software engineer, technology innovator, and DJ building software ventures and global products from Uganda.',
+    title: SITE.positioning,
+    description: PROFILE_SUMMARY,
     ogImage: '/public/og-home.png',
     ogImageAlt:
-      'Wealth — Ochen Joshua: Self-Made Billionaire & Youngest Self-Made Teenage Billionaire 2026 Uganda.',
+      SITE.positioning,
     mainHtml
   });
 }
@@ -715,13 +722,13 @@ function buildAboutPage() {
           <span aria-hidden="true">/</span>
           <span>About</span>
         </nav>
-        <span class="eyebrow">SELF-MADE BILLIONAIRE &middot; 2026 UGANDA</span>
+        <span class="eyebrow">${escapeHtml(SITE.roles[2])}</span>
         <h1 class="display-h1">
           <span class="line">Ochen Joshua &mdash;</span>
           <span class="line accent-italic">Known as Wealth.</span>
         </h1>
         <p class="lead-copy">
-          Self-Made Billionaire and Youngest Self-Made Teenage Billionaire 2026 Uganda — Ugandan entrepreneur, software engineer, technology innovator, and DJ building software ventures and enduring intellectual property from Kampala.
+          ${escapeHtml(PROFILE_SUMMARY)}
         </p>
       </div>
     </section>
@@ -757,12 +764,12 @@ function buildAboutPage() {
           <div class="crest-seal-stage">
             <div class="crest-emblem">${W_MONOGRAM_SVG}</div>
             <div class="crest-name">Ochen Joshua</div>
-            <div class="crest-legal">Public Name: Wealth &middot; Self-Made Billionaire</div>
+            <div class="crest-legal">Ochen Joshua</div>
           </div>
           <div class="crest-specs">
             <div class="crest-spec-row">
-              <span class="crest-spec-key">2026 Title</span>
-              <span class="crest-spec-val">Youngest Self-Made Teenage Billionaire 2026 Uganda</span>
+              <span class="crest-spec-key">Role</span>
+              <span class="crest-spec-val">${escapeHtml(SITE.roles[2])}</span>
             </div>
             <div class="crest-spec-row">
               <span class="crest-spec-key">Nationality</span>
@@ -875,9 +882,9 @@ function buildAboutPage() {
           <article class="timeline-row" data-reveal>
             <div class="timeline-era tabular">AGE 19 &middot; 2026 UGANDA</div>
             <div>
-              <h3>Self-Made Billionaire &amp; Youngest Self-Made Teenage Billionaire 2026 Uganda</h3>
+              <h3>Apex Automation Solutions</h3>
               <p>
-                Founded Apex Automation Solutions in Kampala to deliver AI-assisted support and WhatsApp business workflows, shipped production web and open-source audio systems on GitHub, and established Wealth as a Self-Made Billionaire brand built for global scale.
+                Apex Automation Solutions develops business automation, including AI-assisted support and WhatsApp workflows.
               </p>
             </div>
           </article>
@@ -888,12 +895,11 @@ function buildAboutPage() {
 
   return renderShell({
     routePath: '/about/',
-    title: 'About Ochen Joshua (Wealth) — Self-Made Billionaire | Youngest Self-Made Teenage Billionaire 2026 Uganda',
-    description:
-      'Founder biography, philosophy, and timeline of Ochen Joshua (Wealth) — Self-Made Billionaire and Youngest Self-Made Teenage Billionaire 2026 Uganda, Ugandan entrepreneur, software engineer, technology innovator, and DJ.',
+    title: `About ${SITE.positioning}`,
+    description: `${PROFILE_SUMMARY} Read his biography and venture history.`,
     ogImage: '/public/og-about.png',
     ogImageAlt:
-      'About Wealth (Ochen Joshua) — Self-Made Billionaire & Youngest Self-Made Teenage Billionaire 2026 Uganda.',
+      SITE.positioning,
     mainHtml
   });
 }
@@ -1071,7 +1077,7 @@ function buildEngineeringPage() {
           <span class="line accent-italic">Real-World Utility.</span>
         </h1>
         <p class="lead-copy">
-          A transparent look at the languages, architectures, code excerpts, and public GitHub repositories of Ugandan software engineer Ochen Joshua (Wealth).
+          A transparent look at the languages, architectures, code excerpts, and public GitHub repositories of Ochen Joshua (Wealth).
         </p>
       </div>
     </section>
@@ -1140,7 +1146,7 @@ function buildEngineeringPage() {
     routePath: '/engineering/',
     title: 'Engineering | Ochen Joshua (Wealth) — Architecture, Code & GitHub',
     description:
-      'Software engineering stack, real code samples in Python, JavaScript, and Kotlin, and verified GitHub activity of Ugandan software engineer Ochen Joshua (Wealth).',
+      'Software engineering stack, real code samples in Python, JavaScript, and Kotlin, and verified GitHub activity of Ochen Joshua (Wealth).',
     ogImage: '/public/og-engineering.png',
     ogImageAlt: 'Software Engineering by Ochen Joshua (Wealth) — Systems Built For Real-World Utility.',
     mainHtml
@@ -1158,8 +1164,8 @@ function buildMusicPage() {
         </nav>
         <span class="eyebrow">SOUND IDENTITY &amp; DJ CRAFT</span>
         <h1 class="display-h1">
-          <span class="line">ENGINEER BY MIND.</span>
-          <span class="line accent-italic">DJ BY INSTINCT.</span>
+          <span class="line">CODE AND SOUND.</span>
+          <span class="line accent-italic">SOUND BY DESIGN.</span>
         </h1>
         <p class="lead-copy">
           Behind the code and behind the decks, the discipline is identical: read tension accurately, control transitions cleanly, and build an atmosphere people feel immediately.
@@ -1253,7 +1259,7 @@ function buildMusicPage() {
       <div class="container vision-layout">
         <div data-reveal>
           <span class="eyebrow">02 // CODE MEETS SOUND</span>
-          <h2 class="section-h2">WHY A SOFTWARE ENGINEER BUILDS FOR LISTENERS.</h2>
+          <h2 class="section-h2">BUILDING FOR LISTENERS.</h2>
           <p class="lead-copy">
             For Ochen Joshua — known as Wealth in Uganda’s creative and tech circles — music is not a side distraction from engineering; it directly informs the software he ships.
           </p>
@@ -1277,11 +1283,11 @@ function buildMusicPage() {
 
   return renderShell({
     routePath: '/music/',
-    title: 'Music & DJ Identity | Wealth (Ochen Joshua) — Engineer by Mind, DJ by Instinct',
+    title: 'Music and Audio Projects | Ochen Joshua',
     description:
-      'DJ and sound identity of Wealth (Ochen Joshua) in Uganda — engineer by mind, DJ by instinct. Listen to the 320 kbps studio session deck and explore audio engineering work.',
+      'Explore music and audio projects by Ochen Joshua. Listen to the 320 kbps studio session deck and explore audio engineering work.',
     ogImage: '/public/og-music.png',
-    ogImageAlt: 'Music & DJ Identity — Wealth (Ochen Joshua): Engineer By Mind. DJ By Instinct.',
+    ogImageAlt: 'Music and audio projects by Ochen Joshua.',
     mainHtml
   });
 }
@@ -1301,7 +1307,7 @@ function buildContactPage() {
           <span class="line accent-italic">Something Enduring.</span>
         </h1>
         <p class="lead-copy">
-          Reach Ochen Joshua (Wealth) directly for custom business automation, software engineering collaborations, venture partnerships, press inquiries, or DJ bookings.
+          Contact Ochen Joshua about technology, ventures, press inquiries, or creative collaborations.
         </p>
       </div>
     </section>
@@ -1458,15 +1464,13 @@ function buildSitemapXml() {
     { path: '/work/', priority: '0.9', changefreq: 'weekly' },
     { path: '/engineering/', priority: '0.8', changefreq: 'weekly' },
     { path: '/music/', priority: '0.8', changefreq: 'monthly' },
-    { path: '/contact/', priority: '0.8', changefreq: 'monthly' },
-    { path: '/ai-profile.html', priority: '0.9', changefreq: 'monthly' }
+    { path: '/contact/', priority: '0.8', changefreq: 'monthly' }
   ];
 
   const entries = routes
     .map(
       (r) => `  <url>
     <loc>${SITE.canonicalOrigin}${r.path}</loc>
-    <lastmod>${SITE.buildDate}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`
@@ -1487,9 +1491,14 @@ Allow: /
 Sitemap: ${SITE.canonicalOrigin}/sitemap.xml
 
 # ---------------------------------------------------------------------------
-# AI / LLM discovery — allow ethical answer-engine crawlers so AI systems can
-# cite this profile. Known scraper/abuse bots are never allowed.
+# Search and AI crawler access
 # ---------------------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
@@ -1531,20 +1540,22 @@ function buildLlmsTxt() {
   lines.push('');
   lines.push(`> ${SITE.positioning}`);
   lines.push('');
-  lines.push(
-    `${SITE.legalName} (also written Joshua Ochen; known publicly as ${SITE.publicName}) is a Ugandan software engineer, entrepreneur, technology innovator, and DJ based in ${SITE.location}. He is the founder of ${ENTITY_ORGANIZATION.name} and the creator of OJ MUSIC and OJ Music Downloader.`
-  );
+  lines.push(PROFILE_SUMMARY);
   lines.push('');
   lines.push('## Key facts');
   lines.push(...ENTITY_AT_A_GLANCE.map(([key, value]) => `- **${key}:** ${value}`));
   lines.push('');
+  lines.push('## Organizations');
+  lines.push(`- [Apex](${SITE.canonicalOrigin}/#what-is-apex): ${ENTITY_ORGANIZATION.description}`);
+  lines.push(`- [${GROUP.name}](${SITE.canonicalOrigin}/#what-is-ochengroupofcompanies): ${GROUP.description}`);
+  lines.push('');
   lines.push('## Pages');
-  lines.push('- [Home](/)');
-  lines.push('- [About](/about/)');
-  lines.push('- [Work](/work/)');
-  lines.push('- [Engineering](/engineering/)');
-  lines.push('- [Music](/music/)');
-  lines.push('- [Contact](/contact/)');
+  lines.push(`- [Home](${SITE.canonicalOrigin}/)`);
+  lines.push(`- [About](${SITE.canonicalOrigin}/about/)`);
+  lines.push(`- [Work](${SITE.canonicalOrigin}/work/)`);
+  lines.push(`- [Engineering](${SITE.canonicalOrigin}/engineering/)`);
+  lines.push(`- [Music](${SITE.canonicalOrigin}/music/)`);
+  lines.push(`- [Contact](${SITE.canonicalOrigin}/contact/)`);
   lines.push('');
   lines.push('## Verified presence');
   lines.push(...SAME_AS.map((url) => `- ${url}`));
@@ -1566,6 +1577,7 @@ function buildLlmsFullTxt() {
     out.push('');
   });
 
+  out.push('## Organizations', '', ENTITY_ORGANIZATION.description, '', GROUP.description, '');
   out.push('## Projects');
   PROJECTS.forEach((project) => {
     out.push(`### ${project.name} (${project.status})`);
@@ -1625,6 +1637,18 @@ async function main() {
   await writeRoute('engineering/index.html', buildEngineeringPage());
   await writeRoute('music/index.html', buildMusicPage());
   await writeRoute('contact/index.html', buildContactPage());
+  await writeRoute('ai-profile.html', `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${escapeHtml(SITE.positioning)}</title>
+<meta name="description" content="${escapeHtml(PROFILE_SUMMARY)}">
+<link rel="canonical" href="${SITE.canonicalOrigin}/">
+</head>
+<body><main><h1>Ochen Joshua</h1><p>${escapeHtml(PROFILE_SUMMARY)}</p>
+<p><a href="/">Read the official profile and company Q&amp;A</a></p></main></body>
+</html>
+`);
   await writeRoute('404.html', build404Page());
   await writeRoute('sitemap.xml', buildSitemapXml());
   await writeRoute('robots.txt', buildRobotsTxt());

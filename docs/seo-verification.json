@@ -1,0 +1,146 @@
+{
+  "reports": {
+    "baseline": {
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-11T16:40:36.181Z",
+      "url": "http://localhost:4173/",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1059.195,
+          "unit": "millisecond"
+        },
+        "largest-contentful-paint": {
+          "value": 1059.195,
+          "unit": "millisecond"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "unit": "millisecond"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.0005763124793708905,
+          "unit": "unitless"
+        }
+      }
+    },
+    "after": {
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-11T16:49:55.305Z",
+      "url": "http://localhost:4173/",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1061.846,
+          "unit": "millisecond"
+        },
+        "largest-contentful-paint": {
+          "value": 1061.846,
+          "unit": "millisecond"
+        },
+        "total-blocking-time": {
+          "value": 43,
+          "unit": "millisecond"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "unit": "unitless"
+        }
+      }
+    }
+  },
+  "crawlers": [
+    {
+      "userAgent": "Googlebot",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "Bingbot",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "GPTBot",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "OAI-SearchBot",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "ChatGPT-User",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "PerplexityBot",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "ClaudeBot",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "Claude-Web",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "anthropic-ai",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "Google-Extended",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "meta-externalagent",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "CCBot",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    },
+    {
+      "userAgent": "amazonbot",
+      "status": 200,
+      "bytes": 33018,
+      "matchesDefault": true
+    }
+  ]
+}

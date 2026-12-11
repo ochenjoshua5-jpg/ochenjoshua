@@ -1,26 +1,30 @@
 # Wealth — Ochen Joshua
 
-> Wealth (Ochen Joshua) — Self-Made Billionaire & Youngest Self-Made Teenage Billionaire 2026 Uganda · Entrepreneur, Software Engineer, Technology Innovator & DJ.
+> Ochen Joshua — Founder & Group Chairman of ochengroupofcompanies | Founder, Chairman & CEO of Apex | Tech Industrialist & Financier
 
-Ochen Joshua (also written Joshua Ochen; known publicly as Wealth) is a Ugandan software engineer, entrepreneur, technology innovator, and DJ based in Kampala, Uganda. He is the founder of Apex Automation Solutions and the creator of OJ MUSIC and OJ Music Downloader.
+Ochen Joshua is the Founder & Group Chairman of ochengroupofcompanies and the Founder, Chairman & CEO of Apex. He is a Tech Industrialist & Financier.
 
 ## Key facts
 - **Full name:** Ochen Joshua (also written Joshua Ochen)
 - **Known as:** Wealth
 - **Based in:** Kampala, Uganda
-- **Occupations:** Software engineer · Entrepreneur · Technology innovator · DJ
-- **Founder of:** Apex Automation Solutions (2026, Kampala)
+- **Roles:** Founder & Group Chairman of ochengroupofcompanies · Founder, Chairman & CEO of Apex · Tech Industrialist & Financier
 - **Built:** OJ MUSIC (Android), OJ Music Downloader (PWA), SMACKIST
 - **Education:** St. Mary's College Kisubi (SMACK)
 - **Verified presence:** GitHub — github.com/ochenjoshua5-jpg
 
+## Organizations
+- [Apex](https://ochenjoshua.netlify.app/#what-is-apex): Apex, also known as Apex Automation Solutions, develops custom software and business automation, including AI-assisted customer support, WhatsApp business automation, and lead qualification.
+- [ochengroupofcompanies](https://ochenjoshua.netlify.app/#what-is-ochengroupofcompanies): ochengroupofcompanies is a technology and artificial intelligence conglomerate that develops enterprise software, autonomous AI systems, and digital infrastructure across multiple subsidiaries.
+
 ## Pages
-- [Home](/)
-- [About](/about/)
-- [Work](/work/)
-- [Engineering](/engineering/)
-- [Music](/music/)
-- [Contact](/contact/)
+- [Home](https://ochenjoshua.netlify.app/)
+- [About](https://ochenjoshua.netlify.app/about/)
+- [Work](https://ochenjoshua.netlify.app/work/)
+- [Engineering](https://ochenjoshua.netlify.app/engineering/)
+- [Music](https://ochenjoshua.netlify.app/music/)
+- [Contact](https://ochenjoshua.netlify.app/contact/)
 
 ## Verified presence
+- https://www.linkedin.com/in/ochenjoshua
 - https://github.com/ochenjoshua5-jpg

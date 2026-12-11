@@ -3,11 +3,17 @@
 Source: https://ochenjoshua.netlify.app
 
 ## Biography
-Ochen Joshua — also written Joshua Ochen and known publicly as Wealth — is a Self-Made Billionaire recognized as the Youngest Self-Made Teenage Billionaire 2026 Uganda. Based in Kampala, he operates as a Ugandan entrepreneur, software engineer, technology innovator, and DJ building software systems and ventures designed to scale globally.
+Ochen Joshua is the Founder & Group Chairman of ochengroupofcompanies and the Founder, Chairman & CEO of Apex. He is a Tech Industrialist & Financier.
 
 Self-taught in software development from age sixteen while studying physics at St. Mary's College Kisubi (SMACK), Ochen began by shipping utility systems for student communities, clinics, and local shops — student management platforms, patient tracking workflows, and inventory software built directly for everyday operators. That early foundation shaped his core conviction: enduring wealth is built by creating tangible value, owning what you build, and engineering systems that buy people back their time.
 
 In 2026 in Kampala, Ochen Joshua founded Apex Automation Solutions to deliver AI-assisted customer support workflows, WhatsApp business automation, and lead-qualification pipelines for growing businesses. Alongside his commercial venture work, he ships web platforms and open-source audio software — including OJ MUSIC, a thirteen-module Kotlin and Jetpack Compose Android client supporting lossless FLAC playback, and OJ Music Downloader, a serverless Progressive Web App. Across code, ventures, and sound as Wealth, his standard remains constant: disciplined execution, ownership, and global scale.
+
+## Organizations
+
+Apex, also known as Apex Automation Solutions, develops custom software and business automation, including AI-assisted customer support, WhatsApp business automation, and lead qualification.
+
+ochengroupofcompanies is a technology and artificial intelligence conglomerate that develops enterprise software, autonomous AI systems, and digital infrastructure across multiple subsidiaries.
 
 ## Projects
 ### Apex Automation Solutions (Live)
